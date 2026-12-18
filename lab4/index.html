@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лабораторная работа №4 — список задач</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" v-cloak>
+    <h1>Список задач</h1>
+    <p>Лабораторная работа №4: Vue и JSONPlaceholder</p>
+
+    <form @submit.prevent="addTodo">
+      <input v-model.trim="newTitle" placeholder="Что нужно сделать?">
+      <button type="submit" :disabled="!newTitle || saving">Добавить</button>
+    </form>
+
+    <div class="filters">
+      <button v-for="f in filters" :key="f.value" :class="{ active: filter === f.value }" @click="filter = f.value">
+        {{ f.label }}
+      </button>
+    </div>
+
+    <p v-if="error" class="error">{{ error }}</p>
+    <p v-if="loading">Загрузка…</p>
+    <button v-else-if="!loaded" @click="loadTodos">Повторить загрузку</button>
+
+    <template v-else>
+      <p v-if="!filteredTodos.length">Задач нет.</p>
+      <ul>
+        <li v-for="todo in filteredTodos" :key="todo.id">
+          <label :class="{ done: todo.completed }">
+            <input type="checkbox" :checked="todo.completed" @change="toggleTodo(todo, $event)">
+            {{ todo.title }}
+          </label>
+          <button class="danger" @click="removeTodo(todo)">Удалить</button>
+        </li>
+      </ul>
+      <p>Осталось выполнить: {{ activeCount }} из {{ todos.length }}</p>
+    </template>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
