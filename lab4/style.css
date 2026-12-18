@@ -1,0 +1,15 @@
+[v-cloak] { display: none; }
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; background: #f3f4f6; color: #1f2937; }
+#app { max-width: 600px; margin: 0 auto; padding: 16px; }
+form, .filters { display: flex; gap: 8px; margin-bottom: 12px; }
+form input { flex: 1; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; }
+button { padding: 6px 12px; border: 0; border-radius: 6px; background: #42b883; color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.filters button { background: #9ca3af; }
+.filters button.active { background: #35495e; }
+button.danger { background: #dc2626; }
+ul { list-style: none; padding: 0; }
+li { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fff; padding: 10px; border-radius: 8px; margin-bottom: 8px; }
+.done { text-decoration: line-through; color: #6b7280; }
+.error { color: #dc2626; }
