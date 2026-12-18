@@ -1,0 +1,20 @@
+{
+  "name": "lab5-single-spa",
+  "private": true,
+  "workspaces": [
+    "orchestrator",
+    "react-app",
+    "vue-app"
+  ],
+  "scripts": {
+    "dev": "npm run build:mf && concurrently -k \"npm:dev:*\"",
+    "dev:shell": "npm run dev -w orchestrator",
+    "dev:react": "npm run dev -w react-app",
+    "dev:vue": "npm run dev -w vue-app",
+    "build:mf": "npm run build -w react-app -w vue-app",
+    "build": "npm run build --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
