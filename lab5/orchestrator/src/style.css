@@ -1,0 +1,6 @@
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2933; }
+#menu { display: flex; gap: 8px; padding: 12px 24px; background: #1f2933; }
+#menu a { color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 6px; }
+#menu a.active { background: #3b82f6; }
+main { max-width: 720px; margin: 24px auto; padding: 0 24px; }
+#status { color: #b91c1c; }

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лабораторная №5 — микрофронтенды</title>
+</head>
+<body>
+  <nav id="menu">
+    <a href="/">Главная</a>
+    <a href="/react">React (лаб. №3)</a>
+    <a href="/vue">Vue (лаб. №4)</a>
+  </nav>
+  <main>
+    <p id="status" hidden></p>
+    <section id="home" hidden>
+      <h1>Оркестратор Single-SPA</h1>
+      <p>Выберите микрофронтенд в меню.</p>
+    </section>
+    <section id="not-found" hidden><h1>Страница не найдена</h1></section>
+    <div id="mf-react"></div>
+    <div id="mf-vue"></div>
+  </main>
+  <script type="module" src="/src/root-config.js"></script>
+</body>
+</html>
